@@ -1,10 +1,36 @@
+:root {
+  --nat-navbar-bg: darkblue;
+  --nat-navbar-bg-rgb: darkblue;
+  --nat-navbar-text-highlight: khaki;
+  --nat-navbar-highlight-bg: lightblue;
+  --nat-navbar-bg-rgb: 0, 0, 139;
+  --nat-navbar-text-color: white;
+}
+
 html,
 body {
+  --bs-dark: var(--nat-navbar-bg);
+  --bs-dark-rgb: var(--nat-navbar-bg-rgb);
   --bs-light-rgb: 236, 236, 236;
   box-sizing: border-box;
   height: 100%;
   padding: 0;
   margin: 0;
+  background: fixed center url("/sky.webp");
+  background-size: cover;
+}
+body .navbar {
+  --bs-navbar-active-color: var(--nat-navbar-highlight-text);
+  --bs-navbar-brand-color: var(--nat-navbar-text-color);
+  --bs-navbar-brand-hover-color: var(--nat-navbar-highlight-text);
+  --bs-navbar-color: var(--nat-navbar-text-color);
+  --bs-navbar-hover-color: var(--nat-navbar-highlight-text);
+}
+.bg-dark a.dropdown-item {
+  color: var(--nat-navbar-bg);
+}
+footer, footer a {
+  color: var(--nat-navbar-text-color);
 }
 .wrapper {
   box-sizing: border-box;
