@@ -10,7 +10,7 @@ const ContactCard = ({ contact }: { contact: Contact }) => (
       <Image src={contact.image} width={75} />
       <Card.Title>
         {contact.firstName}
-        $nbsp;
+        {' '}
         {contact.lastName}
       </Card.Title>
       <Card.Subtitle>{contact.address}</Card.Subtitle>

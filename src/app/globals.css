@@ -1,10 +1,10 @@
 :root {
   --nat-navbar-bg: darkblue;
-  --nat-navbar-bg-rgb: darkblue;
+  --nat-navbar-text-color: white;
   --nat-navbar-text-highlight: khaki;
   --nat-navbar-highlight-bg: lightblue;
   --nat-navbar-bg-rgb: 0, 0, 139;
-  --nat-navbar-text-color: white;
+
 }
 
 html,
@@ -37,4 +37,26 @@ footer, footer a {
   min-height: 100%;
   display: flex;
   flex-direction: column;
+}
+
+/* Base: ALL navbar links = solid white */
+.navbar.navbar-dark.bg-dark .navbar-nav .nav-link,
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+/* ACTIVE (current page) = dim white */
+.navbar.navbar-dark.bg-dark .navbar-nav .nav-link.active,
+.navbar.navbar-dark.bg-dark .navbar-nav .nav-link[aria-current="page"],
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link.active,
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link[aria-current="page"] {
+  color: rgba(255,255,255,0.55) !important;
+  opacity: 1 !important; /* keep color dim, not opacity */
+}
+
+/* Optional: keep hover white even on inactive links */
+.navbar.navbar-dark.bg-dark .navbar-nav .nav-link:hover,
+.navbar[data-bs-theme="dark"] .navbar-nav .nav-link:hover {
+  color: #fff !important;
 }
