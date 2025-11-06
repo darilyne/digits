@@ -1,16 +1,15 @@
 'use client';
 
-import { Contact } from '@/lib/validationSchemas';
+import Link from 'next/link';
+import { Contact } from '@prisma/client';
 import { Card, Image } from 'react-bootstrap';
 
-/* Renders a single row in the List Stuff table. See list/page.tsx. */
 const ContactCard = ({ contact }: { contact: Contact }) => (
-  <Card>
+  <Card className="h-100">
     <Card.Header>
-      <Image src={contact.image} width={75} />
+      <Image src={contact.image} width={75} alt={`${contact.firstName} ${contact.lastName}`} />
       <Card.Title>
         {contact.firstName}
-        {' '}
         {contact.lastName}
       </Card.Title>
       <Card.Subtitle>{contact.address}</Card.Subtitle>
@@ -18,6 +17,12 @@ const ContactCard = ({ contact }: { contact: Contact }) => (
     <Card.Body>
       <Card.Text>{contact.description}</Card.Text>
     </Card.Body>
+    <Card.Footer className="d-flex justify-content-end">
+      <Link href={`/edit?id=${contact.id}`} className="btn btn-primary btn-sm">
+        Edit
+      </Link>
+
+    </Card.Footer>
   </Card>
 );
 
